@@ -1,0 +1,154 @@
+.tut-hero {
+  position: relative;
+  padding: 120px 0 60px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.tut-glow {
+  position: absolute; 
+  bottom: -80px; 
+  left: 50%; 
+  transform: translateX(-50%);
+  width: 700px; 
+  height: 250px;
+  background: radial-gradient(ellipse, rgba(139, 92, 246, 0.15), transparent);
+  pointer-events: none;
+  filter: blur(40px);
+}
+
+.tut-hero h1 { 
+  font-size: clamp(32px, 5vw, 56px); 
+  font-weight: 700; 
+  margin: 16px 0; 
+  letter-spacing: -0.02em;
+}
+
+.tut-hero p { 
+  color: var(--text-muted); 
+  font-size: 18px; 
+}
+
+.tut-body { 
+  padding: 60px 20px 80px; 
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.tut-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+  margin-bottom: 40px;
+}
+
+.tut-step-num {
+  font-size: 72px; 
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.05);
+  line-height: 1;
+  min-width: 90px;
+  text-align: center;
+  padding-top: 16px;
+  letter-spacing: -0.05em;
+}
+
+.tut-step-card {
+  flex: 1;
+  display: flex;
+  gap: 24px;
+  padding: 32px;
+  align-items: flex-start;
+}
+
+.tut-step-icon { 
+  font-size: 40px; 
+  flex-shrink: 0; 
+  color: var(--accent-cyan);
+}
+
+.tut-step-content h3 { 
+  font-size: 22px; 
+  font-weight: 600; 
+  margin-bottom: 16px; 
+}
+
+.tut-step-content ul { 
+  list-style: none; 
+}
+
+.tut-step-content li {
+  font-size: 15px; 
+  color: var(--text-muted);
+  padding: 8px 0;
+  display: flex; 
+  align-items: center; 
+  gap: 12px;
+}
+
+.tut-step-content li::before {
+  content: 'chevron_right';
+  font-family: 'Material Symbols Outlined';
+  color: var(--accent-violet);
+  font-weight: 700;
+  flex-shrink: 0;
+  font-size: 18px;
+}
+
+.tut-tips-section { 
+  margin-top: 80px; 
+}
+
+.tut-tips-section h2 { 
+  font-size: 28px; 
+  font-weight: 600; 
+  margin-bottom: 32px; 
+}
+
+.tut-tips-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.tut-tip {
+  display: flex; 
+  align-items: flex-start; 
+  gap: 16px;
+  padding: 24px;
+}
+
+.tut-tip-icon { 
+  font-size: 32px; 
+  flex-shrink: 0; 
+  color: var(--warning);
+}
+
+.tut-tip p { 
+  font-size: 15px; 
+  color: var(--text-main); 
+  line-height: 1.6; 
+}
+
+@media (max-width: 768px) {
+  .tut-step { 
+    flex-direction: column; 
+    gap: 16px; 
+  }
+  
+  .tut-step-num { 
+    font-size: 48px; 
+    min-width: auto; 
+    padding-top: 0; 
+  }
+  
+  .tut-step-card { 
+    flex-direction: column; 
+    gap: 16px; 
+    padding: 24px;
+  }
+  
+  .tut-tips-grid { 
+    grid-template-columns: 1fr; 
+  }
+}

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PhoneXchange | Neural Interface Ready</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "error-container": "#93000a",
+                      "on-primary-container": "#ede0ff",
+                      "on-secondary-fixed": "#001f26",
+                      "secondary-fixed-dim": "#4cd7f6",
+                      "surface-bright": "#3c3742",
+                      "on-secondary": "#003640",
+                      "surface": "#15121b",
+                      "on-tertiary": "#640039",
+                      "primary-container": "#7c3aed",
+                      "outline": "#958da1",
+                      "outline-variant": "#4a4455",
+                      "surface-dim": "#15121b",
+                      "on-error": "#690005",
+                      "on-primary-fixed": "#25005a",
+                      "surface-variant": "#37333e",
+                      "on-tertiary-container": "#ffdde7",
+                      "tertiary-container": "#bf2076",
+                      "inverse-primary": "#732ee4",
+                      "on-surface": "#e8dfee",
+                      "on-secondary-container": "#00424e",
+                      "surface-container-low": "#1d1a24",
+                      "on-tertiary-fixed": "#3e0022",
+                      "surface-container": "#221e28",
+                      "inverse-on-surface": "#332f39",
+                      "error": "#ffb4ab",
+                      "on-primary": "#3f008e",
+                      "on-background": "#e8dfee",
+                      "on-surface-variant": "#ccc3d8",
+                      "inverse-surface": "#e8dfee",
+                      "surface-container-highest": "#37333e",
+                      "primary-fixed": "#eaddff",
+                      "surface-tint": "#d2bbff",
+                      "on-tertiary-fixed-variant": "#8c0053",
+                      "surface-container-high": "#2c2833",
+                      "on-primary-fixed-variant": "#5a00c6",
+                      "on-secondary-fixed-variant": "#004e5c",
+                      "secondary-container": "#03b5d3",
+                      "primary-fixed-dim": "#d2bbff",
+                      "tertiary-fixed": "#ffd9e4",
+                      "secondary": "#4cd7f6",
+                      "background": "#15121b",
+                      "primary": "#d2bbff",
+                      "surface-container-lowest": "#100d16",
+                      "on-error-container": "#ffdad6",
+                      "secondary-fixed": "#acedff",
+                      "tertiary-fixed-dim": "#ffb0cd",
+                      "tertiary": "#ffb0cd"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "base": "4px",
+                      "gutter": "24px",
+                      "md": "24px",
+                      "xl": "80px",
+                      "sm": "16px",
+                      "xs": "8px",
+                      "lg": "48px",
+                      "margin": "32px"
+              },
+              "fontFamily": {
+                      "body-lg": [
+                              "Space Grotesk"
+                      ],
+                      "display-xl": [
+                              "Space Grotesk"
+                      ],
+                      "headline-lg-mobile": [
+                              "Space Grotesk"
+                      ],
+                      "body-md": [
+                              "Space Grotesk"
+                      ],
+                      "headline-lg": [
+                              "Space Grotesk"
+                      ],
+                      "headline-md": [
+                              "Space Grotesk"
+                      ],
+                      "label-md": [
+                              "Space Grotesk"
+                      ]
+              },
+              "fontSize": {
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-xl": [
+                              "72px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.04em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "letterSpacing": "0.1em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            background-color: #05050f; /* Deep midnight */
+            color: #e8dfee;
+            overflow-x: hidden;
+            background-image: linear-gradient(rgba(124, 58, 237, 0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(124, 58, 237, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Glassmorphism Utilities */
+        .glass-panel {
+            background: rgba(21, 18, 27, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(124, 58, 237, 0.3); /* Electric Purple subtle */
+        }
+
+        .glass-card {
+            background: rgba(21, 18, 27, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(124, 58, 237, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .glass-card:hover {
+            border-color: rgba(6, 182, 212, 0.8); /* Cyan hover */
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.2);
+        }
+
+        /* Neon Glows */
+        .glow-pink {
+            box-shadow: 0 0 15px rgba(236, 72, 153, 0.6);
+        }
+        .glow-pink:hover {
+            box-shadow: 0 0 25px rgba(236, 72, 153, 0.8);
+        }
+        
+        .text-glow-cyan {
+            text-shadow: 0 0 10px rgba(6, 182, 212, 0.8);
+        }
+
+        .text-glow-pink {
+            text-shadow: 0 0 10px rgba(236, 72, 153, 0.8);
+        }
+
+        /* Ambient Orbs */
+        .orb-purple {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.15) 0%, rgba(124, 58, 237, 0) 70%);
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(40px);
+        }
+        
+        .orb-cyan {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.15) 0%, rgba(6, 182, 212, 0) 70%);
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(40px);
+        }
+
+        /* Electric Lines */
+        .electric-line-h {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.8), transparent);
+            box-shadow: 0 0 8px rgba(6, 182, 212, 0.6);
+        }
+
+    </style>
+</head>
+<body class="font-body-md text-body-md min-h-screen relative">
+<!-- Ambient Background Orbs -->
+<div class="orb-purple top-[-100px] left-[-100px]"></div>
+<div class="orb-cyan top-[20%] right-[-50px]"></div>
+<div class="orb-purple bottom-[10%] left-[20%]"></div>
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl dark:bg-surface/80 border-b border-primary/20 shadow-[0_0_20px_rgba(210,187,255,0.15)] flex justify-between items-center px-margin py-xs max-w-full mx-auto">
+<!-- Brand -->
+<div class="flex items-center gap-xs">
+<span class="font-display-xl text-headline-md text-primary dark:text-primary tracking-tighter">PhoneXchange</span>
+<span class="px-2 py-1 bg-tertiary-container rounded-full text-[10px] font-bold text-on-tertiary-container uppercase tracking-wider glow-pink relative top-[-8px]">AI Ready</span>
+</div>
+<!-- Navigation Web -->
+<nav class="hidden md:flex gap-md">
+<!-- Active Tab: Shop -->
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-label-md text-label-md hover:bg-primary/10 transition-all duration-300 px-2" href="#">Shop</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-label-md text-label-md hover:bg-primary/10 px-2 rounded" href="#">Trade-In</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-label-md text-label-md hover:bg-primary/10 px-2 rounded" href="#">AI Appraisal</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-label-md text-label-md hover:bg-primary/10 px-2 rounded" href="#">Network</a>
+</nav>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-sm">
+<div class="hidden md:flex gap-xs">
+<button class="p-2 rounded-full text-on-surface hover:bg-primary/10 hover:text-primary transition-all duration-300 scale-105 active:scale-95">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+<button class="p-2 rounded-full text-on-surface hover:bg-primary/10 hover:text-primary transition-all duration-300 scale-105 active:scale-95">
+<span class="material-symbols-outlined">shopping_cart</span>
+</button>
+</div>
+<button class="bg-[#ec4899] text-white px-4 py-2 rounded font-label-md text-label-md uppercase tracking-wider glow-pink hover:scale-105 active:scale-95 transition-transform">
+                Sell Now
+            </button>
+</div>
+</header>
+<!-- Hero Section -->
+<section class="pt-[140px] pb-xl px-margin max-w-7xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-xl items-center min-h-[819px]">
+<!-- Hero Content -->
+<div class="flex flex-col gap-md">
+<div class="inline-block px-3 py-1 glass-panel rounded-full w-max border-[#06b6d4]/50 text-[#06b6d4] font-label-md text-label-md mb-xs">
+<span class="material-symbols-outlined align-middle text-[16px] mr-1">memory</span> NEURAL NETWORK v2.0 ACTIVE
+            </div>
+<h1 class="font-display-xl text-display-xl text-on-surface leading-tight">
+                Buy &amp; Sell Phones <br/>
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-[#ec4899] to-[#7c3aed] text-glow-pink">Smarter with AI</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg mt-xs mb-sm">
+                Connect your device to our neural appraisal engine for instant, market-driven pricing. The future of secondary hardware exchange is here.
+            </p>
+<div class="flex flex-wrap gap-sm mt-xs">
+<button class="bg-[#ec4899] text-white px-6 py-3 rounded-lg font-label-md text-label-md uppercase tracking-wider glow-pink hover:scale-105 transition-transform flex items-center gap-2">
+<span class="material-symbols-outlined">sell</span>
+                    Sell My Phone
+                </button>
+<button class="border-2 border-[#06b6d4] text-[#06b6d4] px-6 py-3 rounded-lg font-label-md text-label-md uppercase tracking-wider hover:bg-[#06b6d4]/20 hover:text-white transition-all hover:scale-105 flex items-center gap-2 relative overflow-hidden group">
+<span class="absolute inset-0 bg-[#06b6d4]/20 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300"></span>
+<span class="material-symbols-outlined relative z-10">explore</span>
+<span class="relative z-10">Browse Phones</span>
+</button>
+</div>
+</div>
+<!-- Hero Visual -->
+<div class="relative w-full h-[500px] flex justify-center items-center">
+<!-- Decorative framing -->
+<div class="absolute inset-0 border border-[#7c3aed]/30 rounded-2xl transform rotate-3 scale-105 hidden md:block"></div>
+<div class="absolute inset-0 border border-[#06b6d4]/30 rounded-2xl transform -rotate-2 scale-105 hidden md:block"></div>
+<!-- Main Mockup Container -->
+<div class="relative z-10 w-full max-w-[320px] h-[600px] glass-panel rounded-[32px] border-[#7c3aed] p-2 shadow-[0_0_40px_rgba(124,58,237,0.3)] flex flex-col overflow-hidden group">
+<!-- Phone Screen content simulating UI -->
+<div class="w-full h-full bg-[#100d16] rounded-[24px] relative overflow-hidden flex flex-col p-4 border border-surface-variant">
+<!-- Scan overlay animation simulation -->
+<div class="absolute top-0 left-0 w-full h-1 bg-[#06b6d4] shadow-[0_0_15px_#06b6d4] opacity-50 z-20"></div>
+<div class="flex justify-between items-center mb-6 mt-2">
+<span class="font-label-md text-label-md text-[#06b6d4]">Scanning Device...</span>
+<span class="material-symbols-outlined text-[#06b6d4] text-glow-cyan">wifi_tethering</span>
+</div>
+<div class="flex-grow flex flex-col items-center justify-center">
+<div class="w-32 h-32 rounded-full border border-[#7c3aed]/50 flex items-center justify-center relative mb-6">
+<div class="absolute inset-0 border-2 border-[#ec4899] rounded-full border-t-transparent animate-[spin_3s_linear_infinite]"></div>
+<span class="material-symbols-outlined text-[48px] text-[#ec4899] text-glow-pink">smartphone</span>
+</div>
+<div class="text-center">
+<p class="font-body-md text-body-md text-on-surface-variant mb-1">Estimated Value</p>
+<h2 class="font-headline-lg text-headline-lg text-white">₹72,000</h2>
+<p class="font-label-md text-label-md text-[#06b6d4] mt-2">+12% Premium AI Match</p>
+</div>
+</div>
+<div class="mt-auto bg-surface-variant/50 p-3 rounded-lg border border-outline-variant">
+<div class="flex justify-between text-sm mb-2">
+<span class="text-on-surface-variant">Hardware Intact</span>
+<span class="text-[#06b6d4]">99%</span>
+</div>
+<div class="w-full bg-surface-container h-1 rounded-full overflow-hidden">
+<div class="bg-[#06b6d4] h-full w-[99%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats Bar -->
+<div class="w-full px-margin py-lg relative z-10">
+<div class="max-w-7xl mx-auto glass-panel rounded-2xl py-6 px-8 flex flex-wrap justify-between items-center gap-6">
+<div class="text-center flex-1 min-w-[150px]">
+<h3 class="font-headline-md text-headline-md text-white text-glow-cyan">2M+</h3>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mt-1">Phones Sold</p>
+</div>
+<div class="hidden md:block w-px h-12 bg-gradient-to-b from-transparent via-[#7c3aed] to-transparent"></div>
+<div class="text-center flex-1 min-w-[150px]">
+<h3 class="font-headline-md text-headline-md text-white text-glow-pink">₹500Cr+</h3>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mt-1">Value Traded</p>
+</div>
+<div class="hidden md:block w-px h-12 bg-gradient-to-b from-transparent via-[#7c3aed] to-transparent"></div>
+<div class="text-center flex-1 min-w-[150px]">
+<h3 class="font-headline-md text-headline-md text-white text-glow-cyan">4.8<span class="text-[24px]">★</span></h3>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mt-1">User Rating</p>
+</div>
+<div class="hidden md:block w-px h-12 bg-gradient-to-b from-transparent via-[#7c3aed] to-transparent"></div>
+<div class="text-center flex-1 min-w-[150px]">
+<h3 class="font-headline-md text-headline-md text-white flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[#7c3aed]">neurology</span>
+                    AI
+                </h3>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mt-1">Powered Engine</p>
+</div>
+</div>
+</div>
+<!-- Footer Component from JSON -->
+<footer class="w-full py-lg border-t border-secondary/10 bg-surface-container-lowest dark:bg-surface-container-lowest mt-xl relative z-10 flex flex-col md:flex-row justify-between items-center px-margin gap-md">
+<div class="flex items-center gap-2 opacity-80 hover:opacity-100 transition-opacity">
+<span class="font-display-xl text-headline-md text-secondary dark:text-secondary">PhoneXchange</span>
+<span class="text-on-surface-variant text-xs">© 2024 PHONEXCHANGE. NEURAL INTERFACE READY.</span>
+</div>
+<div class="flex flex-wrap gap-4 font-label-md text-label-md">
+<a class="text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="#">Privacy Protocol</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="#">Service Terms</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="#">Neural API</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="#">Support</a>
+</div>
+</footer>
+</body></html>
